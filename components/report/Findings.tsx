@@ -53,7 +53,7 @@ export function Findings() {
     <div onMouseLeave={() => setHover(null)}>
       {/* Class filter doubles as the legend */}
       <div role="toolbar" aria-label="Filter findings by class" className="flex flex-wrap gap-2">
-        {(["All", ...CLASSES.map((c) => c.id)] as const).map((c) => {
+        {(["All", ...CLASSES.map((c) => c.id).filter((c) => count(c) > 0)] as const).map((c) => {
           const on = filter === c;
           return (
             <button

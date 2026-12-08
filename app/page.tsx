@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { AsciiLock } from "@/components/report/AsciiLock";
+import { AsciiObject } from "@/components/report/AsciiObject";
 import { CopyEmail } from "@/components/report/CopyEmail";
 import { ClassTag, Findings } from "@/components/report/Findings";
 import { Redact } from "@/components/report/Redact";
@@ -20,8 +20,6 @@ function SectionHead({ id, no, title, note }: { id: string; no: string; title: s
   );
 }
 
-const ISSUED = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
-
 export default function Report() {
   const lead = WORKS.find((w) => w.featured)!;
 
@@ -32,14 +30,13 @@ export default function Report() {
       <article className="grain border border-rule bg-sheet shadow-[0_1px_0_var(--rule),0_30px_60px_-40px_rgba(0,0,0,0.25)]">
         {/* ── Cover ─────────────────────────────────────────────── */}
         <section id="summary" aria-labelledby="summary-title" className="px-5 pb-12 pt-6 sm:px-12 sm:pt-8">
-          <dl className="grid grid-cols-2 border-y border-rule font-mono text-[11px] uppercase tracking-[0.08em] sm:grid-cols-4">
+          <dl className="grid border-y border-rule font-mono text-[11px] uppercase tracking-[0.08em] sm:grid-cols-3">
             {[
               ["Document", "Practitioner profile"],
               ["Reference", "SH-2026-001"],
-              ["Issued", ISSUED],
               ["Subject location", PROFILE.location],
             ].map(([k, v], i) => (
-              <div key={k} className={`py-2.5 ${i % 2 ? "pl-4" : ""} ${i > 0 ? "sm:border-l sm:border-rule sm:pl-4" : ""} ${i < 2 ? "border-b border-rule sm:border-b-0" : ""}`}>
+              <div key={k} className={`py-2.5 ${i > 0 ? "border-t border-rule sm:border-l sm:border-t-0 sm:pl-4" : ""}`}>
                 <dt className="text-ink-3">{k}</dt>
                 <dd className="mt-0.5 text-ink">{v}</dd>
               </div>
@@ -49,7 +46,7 @@ export default function Report() {
           <div className="mt-10 grid items-center gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
             <div>
               <p className="kicker">Subject</p>
-              <h1 id="summary-title" className="mt-3 text-[clamp(2.75rem,6.3vw,6rem)] font-semibold leading-[0.9] tracking-[-0.035em]">
+              <h1 id="summary-title" className="mt-3 text-[clamp(2.5rem,4.6vw,4.25rem)] font-semibold leading-[0.9] tracking-[-0.035em]">
                 Supun
                 <br />
                 Hewagamage
@@ -73,7 +70,7 @@ export default function Report() {
             </div>
 
             <div className="mx-auto w-full max-w-[460px] border border-rule bg-sheet p-4">
-              <AsciiLock />
+              <AsciiObject />
             </div>
           </div>
 

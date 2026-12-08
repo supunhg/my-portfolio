@@ -5,7 +5,7 @@
 
 class SoundEngine {
   private ctx: AudioContext | null = null;
-  private enabled: boolean = true;
+  private enabled: boolean = false;
 
   constructor() {
     // Lazy initialize on first user gesture

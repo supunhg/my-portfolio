@@ -22,7 +22,7 @@ export function SlideDeck() {
       }}
       onContextMenu={(e) => e.preventDefault()}
     >
-      <div className="relative aspect-[1688/2110] w-full select-none overflow-hidden border border-line bg-[#0b0d10]">
+      <div className="relative aspect-[1688/2110] w-full select-none overflow-hidden border border-rule bg-[#0b0d10]">
         <Image
           key={i}
           src={`/images/slides/slide-${i + 1}.jpg`}
@@ -34,13 +34,13 @@ export function SlideDeck() {
         />
       </div>
       <div className="mt-3 flex items-center justify-between text-sm">
-        <button type="button" onClick={() => go(-1)} className="text-muted hover:text-fg" aria-label="Previous slide">
+        <button type="button" onClick={() => go(-1)} className="text-ink-2 hover:text-ink" aria-label="Previous slide">
           ← Prev
         </button>
-        <span className="tabular-nums text-faint" aria-live="polite">
+        <span className="tabular-nums text-ink-3" aria-live="polite">
           {i + 1} / {TOTAL}
         </span>
-        <button type="button" onClick={() => go(1)} className="text-muted hover:text-fg" aria-label="Next slide">
+        <button type="button" onClick={() => go(1)} className="text-ink-2 hover:text-ink" aria-label="Next slide">
           Next →
         </button>
       </div>

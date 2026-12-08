@@ -10,20 +10,23 @@ export function TopBar() {
           <span className="hidden font-medium tracking-tight sm:inline">{PROFILE.name}</span>
         </Link>
 
-        <div className="flex items-center gap-5 font-mono text-[12px] uppercase tracking-[0.08em]">
-          <span className="hidden items-center gap-2 border border-ink px-2 py-0.5 text-ink md:flex">
-            <span className="h-1.5 w-1.5 bg-signal" /> Classification: Public
-          </span>
-          <a href={PROFILE.github} target="_blank" rel="noreferrer" className="text-ink-2 hover:text-ink">
+        <nav aria-label="Primary" className="flex items-center gap-6 text-sm">
+          {[
+            ["Findings", "/#findings"],
+            ["Arsenal", "/#arsenal"],
+            ["Credentials", "/#credentials"],
+          ].map(([label, href]) => (
+            <Link key={href} href={href} className="hidden text-ink-2 transition-colors hover:text-ink md:inline">
+              {label}
+            </Link>
+          ))}
+          <a href={PROFILE.github} target="_blank" rel="noreferrer" className="text-ink-2 transition-colors hover:text-ink">
             GitHub
           </a>
-          <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="hidden text-ink-2 hover:text-ink sm:inline">
-            LinkedIn
-          </a>
-          <Link href="/#contact" className="bg-ink px-3 py-1.5 text-sheet transition-colors hover:bg-signal">
+          <Link href="/#contact" className="bg-ink px-4 py-1.5 text-sheet transition-colors hover:bg-signal">
             Contact
           </Link>
-        </div>
+        </nav>
       </div>
     </header>
   );

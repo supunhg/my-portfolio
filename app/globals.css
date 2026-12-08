@@ -33,7 +33,6 @@
 html {
   background: var(--paper);
   color: var(--ink);
-  scroll-behavior: smooth;
   scroll-padding-top: 4.5rem;
 }
 

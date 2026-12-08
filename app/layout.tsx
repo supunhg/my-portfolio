@@ -7,6 +7,7 @@ import "@fontsource/ibm-plex-mono/500.css";
 import "@fontsource/ibm-plex-serif/400-italic.css";
 import "./globals.css";
 import { TopBar } from "@/components/report/TopBar";
+import { SmoothScroll } from "@/components/report/SmoothScroll";
 import { PROFILE } from "@/lib/work";
 
 const TITLE = `${PROFILE.name} — ${PROFILE.role}`;
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-3 focus:py-2 focus:text-sheet">
           Skip to content
         </a>
+        <SmoothScroll />
         <TopBar />
         <main id="main">{children}</main>
       </body>

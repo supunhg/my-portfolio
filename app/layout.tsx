@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#ecebe5" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#ecebe5" };
 
 const jsonLd = {
   "@context": "https://schema.org",

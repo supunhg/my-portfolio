@@ -16,7 +16,7 @@ export function CopyEmail({ email }: { email: string }) {
           setCopied(true);
           setTimeout(() => setCopied(false), 2000);
         }}
-        className="border border-ink px-3 py-1.5 font-mono text-xs uppercase tracking-[0.08em] transition-colors hover:bg-ink hover:text-sheet"
+        className="flex h-11 items-center border border-ink px-4 font-mono sm:h-auto sm:px-3 sm:py-1.5 text-xs uppercase tracking-[0.08em] transition-colors hover:bg-ink hover:text-sheet"
       >
         {copied ? "Copied" : "Copy"}
       </button>

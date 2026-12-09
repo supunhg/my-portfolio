@@ -5,8 +5,8 @@ export function Terminal({ command, title, large = false }: { command: string; t
         <span>{title ?? "terminal"}</span>
         <span>evidence</span>
       </div>
-      <div className="flex flex-1 items-center px-[7%]">
-        <p className={large ? "text-base sm:text-xl" : "text-[13px]"}>
+      <div className="flex min-w-0 flex-1 items-center px-5 sm:px-[7%]">
+        <p className={`break-words ${large ? "text-[15px] sm:text-xl" : "text-[13px]"}`}>
           <span className="select-none text-[#ff6a4d]">$ </span>
           {command}
           <span className="ml-1 inline-block h-[1.05em] w-[0.55em] translate-y-[0.18em] animate-pulse bg-[#e9e7df]/80" />

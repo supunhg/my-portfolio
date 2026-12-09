@@ -34,6 +34,9 @@ html {
   background: var(--paper);
   color: var(--ink);
   scroll-padding-top: 4.5rem;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -43,6 +46,22 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   font-feature-settings: "ss02";
+  overflow-x: clip;
+}
+
+/* Touch devices: no sticky hover states, snappy taps. */
+a,
+button {
+  touch-action: manipulation;
+}
+
+/* Horizontal chip rails on small screens */
+.rail {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.rail::-webkit-scrollbar {
+  display: none;
 }
 
 ::selection {
